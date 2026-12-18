@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="emeraldBg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#0b4f36"/>
+      <stop offset="65%" stop-color="#073524"/>
+      <stop offset="100%" stop-color="#041f15"/>
+    </radialGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="35%" stop-color="#f7d774"/>
+      <stop offset="70%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#866711"/>
+    </linearGradient>
+    <linearGradient id="goldSphere" x1="18%" y1="12%" x2="82%" y2="88%">
+      <stop offset="0%" stop-color="#fff0b3"/>
+      <stop offset="40%" stop-color="#f7d774"/>
+      <stop offset="75%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8e6f14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Shield/Circle -->
+  <rect width="512" height="512" rx="110" fill="url(#emeraldBg)"/>
+  <circle cx="256" cy="256" r="224" stroke="url(#goldRim)" stroke-width="8"/>
+  <circle cx="256" cy="256" r="208" stroke="url(#goldRim)" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- Top Arch Title -->
+  <text x="256" y="108" text-anchor="middle" fill="url(#goldRim)" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="28" letter-spacing="4">TRANSFERENCIAS</text>
+
+  <!-- Central 3D Gold Coin -->
+  <circle cx="256" cy="226" r="82" fill="url(#goldSphere)" stroke="#fff1b8" stroke-width="4"/>
+  <circle cx="256" cy="226" r="67" stroke="#041f15" stroke-opacity="0.25" stroke-width="2.5"/>
+  <!-- Rotating Exchange Arrows around $ -->
+  <path d="M212 198 C228 175, 276 172, 296 194" stroke="#041f15" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M287 180 L299 196 L281 200" stroke="#041f15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M300 254 C284 277, 236 280, 216 258" stroke="#041f15" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M225 272 L213 256 L231 252" stroke="#041f15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="256" y="246" text-anchor="middle" fill="#041f15" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="58">$</text>
+
+  <!-- Left Flag Badge: Brasil -->
+  <g transform="translate(114, 226)">
+    <circle cx="0" cy="0" r="36" fill="#009c3b" stroke="url(#goldRim)" stroke-width="4"/>
+    <polygon points="0,-24 26,0 0,24 -26,0" fill="#ffdf00"/>
+    <circle cx="0" cy="0" r="11" fill="#002776"/>
+  </g>
+
+  <!-- Right Flag Badge: Venezuela -->
+  <g transform="translate(398, 226)">
+    <clipPath id="veClip">
+      <circle cx="0" cy="0" r="34"/>
+    </clipPath>
+    <g clip-path="url(#veClip)">
+      <rect x="-36" y="-36" width="72" height="24" fill="#ffcc00"/>
+      <rect x="-36" y="-12" width="72" height="24" fill="#00247d"/>
+      <rect x="-36" y="12" width="72" height="24" fill="#cf142b"/>
+      <circle cx="0" cy="2" r="11" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3 4" fill="none"/>
+    </g>
+    <circle cx="0" cy="0" r="36" stroke="url(#goldRim)" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Main Brand Name -->
+  <text x="256" y="362" text-anchor="middle" fill="url(#goldRim)" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="44" letter-spacing="1.5">RONNY Y DAILER</text>
+
+  <!-- Subtitle Pill -->
+  <rect x="120" y="384" width="272" height="38" rx="19" fill="#041f15" stroke="url(#goldRim)" stroke-width="2"/>
+  <text x="256" y="409" text-anchor="middle" fill="#f7d774" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="18" letter-spacing="2">BRASIL ⇄ VENEZUELA</text>
+
+  <text x="256" y="448" text-anchor="middle" fill="#d1fae5" fill-opacity="0.85" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="600" font-size="13" letter-spacing="2.2">★ RÁPIDA, SEGURA Y CONFIABLE ★</text>
+</svg>
