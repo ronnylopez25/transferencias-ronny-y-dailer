@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 export const SeasonalOverlay: React.FC = () => {
   const { seasonalEffect } = useApp();
 
+  // En teléfonos desactivamos partículas fijas animadas para máxima fluidez y ahorro de batería
   const isMobile =
     typeof window !== 'undefined' &&
     window.matchMedia('(max-width: 768px)').matches;
@@ -13,24 +14,23 @@ export const SeasonalOverlay: React.FC = () => {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const particles = useMemo(() => {
-    const count = isMobile ? 8 : 16;
-    return Array.from({ length: count }, (_, idx) => ({
+    return Array.from({ length: 14 }, (_, idx) => ({
       id: idx,
-      left: `${(idx * (100 / count) + (idx % 3) * 4) % 98}%`,
+      left: `${(idx * 7.1 + (idx % 3) * 4) % 98}%`,
       delay: `${(idx * 0.9) % 10}s`,
-      duration: `${11 + (idx % 5) * 2.5}s`,
+      duration: `${12 + (idx % 5) * 2.5}s`,
       size: 4 + (idx % 3) * 2,
       opacity: 0.28 + (idx % 3) * 0.14,
       isGold: idx % 3 === 0,
     }));
-  }, [isMobile]);
+  }, []);
 
-  if (seasonalEffect === 'none' || prefersReducedMotion) return null;
+  if (seasonalEffect === 'none' || isMobile || prefersReducedMotion) return null;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 overflow-hidden contain-strict"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
     >
       <style>{`
         @keyframes seasonalFall {

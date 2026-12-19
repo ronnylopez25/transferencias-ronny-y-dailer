@@ -10,7 +10,7 @@ export default defineConfig({
       includeAssets: [
         'favicon.svg',
         'media/logo-corporativo.svg',
-        'media/logo-diciembre.jpg',
+        'media/logo-diciembre-sm.webp',
         'media/bandera-venezuela-poster.webp',
         'media/bandera-brasil-poster.webp',
       ],
@@ -41,9 +41,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Excluir videos y audios pesados del precache para ahorrar datos móviles
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}'],
-        globIgnores: ['**/media/*.mp4', '**/media/*.mp3'],
+        // Reemplazo instantáneo del Service Worker viejo en teléfonos + excluir videos y audios del precache
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
+        globIgnores: ['**/media/*.mp4', '**/media/*.mp3', '**/media/logo-diciembre.jpg'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/media\//],
       },

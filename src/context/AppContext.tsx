@@ -11,11 +11,11 @@ import {
   DEFAULT_MONTHLY_LOGOS,
   DEFAULT_RECEIPTS,
   DEFAULT_SETTINGS,
-  loadMonthlyLogos,
-  loadReceipts,
-  loadSiteSettings,
+  loadPublicMonthlyLogos,
+  loadPublicReceipts,
+  loadPublicSiteSettings,
   resolveActiveBrand,
-} from '../services/dataService';
+} from '../services/publicApi';
 import {
   calculateSuggestedOperationalRates,
   fetchLiveMarketRates,
@@ -101,9 +101,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const refreshPublicData = useCallback(async () => {
     const [loadedSettings, loadedLogos, loadedReceipts] = await Promise.all([
-      loadSiteSettings(),
-      loadMonthlyLogos(),
-      loadReceipts(),
+      loadPublicSiteSettings(),
+      loadPublicMonthlyLogos(),
+      loadPublicReceipts(),
     ]);
     setSettingsState(loadedSettings);
     setMonthlyLogosState(loadedLogos);

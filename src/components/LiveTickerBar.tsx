@@ -87,9 +87,9 @@ export const LiveTickerBar: React.FC = () => {
             {t.ticker.liveLabel}
           </div>
 
-          <div className="relative flex-1 overflow-hidden">
-            <div className="flex w-max animate-marquee items-center gap-6 hover:[animation-play-state:paused]">
-              {[...items, ...items].map((item, idx) => (
+          <div className="relative flex-1 overflow-x-auto md:overflow-hidden">
+            <div className="flex w-max items-center gap-5 md:animate-marquee md:gap-6 md:hover:[animation-play-state:paused]">
+              {items.map((item, idx) => (
                 <div
                   key={`${item.label}-${idx}`}
                   className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap"
@@ -103,7 +103,25 @@ export const LiveTickerBar: React.FC = () => {
                   >
                     {item.value}
                   </span>
-                  <span className="ml-3 text-[#d4af37]/30">•</span>
+                  <span className="ml-2 text-[#d4af37]/30">•</span>
+                </div>
+              ))}
+              {/* Duplicado solo en escritorio para el bucle infinito de marquesina */}
+              {items.map((item, idx) => (
+                <div
+                  key={`dup-${item.label}-${idx}`}
+                  className="hidden items-center gap-1.5 text-xs whitespace-nowrap md:inline-flex"
+                >
+                  <span>{item.flag}</span>
+                  <span className="text-emerald-100/70 font-medium">{item.label}:</span>
+                  <span
+                    className={`tabular-nums font-bold ${
+                      item.highlight ? 'text-[#f7d774]' : 'text-white'
+                    }`}
+                  >
+                    {item.value}
+                  </span>
+                  <span className="ml-2 text-[#d4af37]/30">•</span>
                 </div>
               ))}
             </div>
