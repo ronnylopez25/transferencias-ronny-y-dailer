@@ -18,12 +18,22 @@ export const HomePage: React.FC = () => {
       <Navbar />
       <main>
         <HeroSection />
-        <ConversionTables />
-        <HowItWorksSection />
-        <TrustAndReceiptsSection />
-        <FaqSection />
+        <div className="cv-auto">
+          <ConversionTables />
+        </div>
+        <div className="cv-auto">
+          <HowItWorksSection />
+        </div>
+        <div className="cv-auto">
+          <TrustAndReceiptsSection />
+        </div>
+        <div className="cv-auto">
+          <FaqSection />
+        </div>
       </main>
-      <Footer />
+      <div className="cv-auto">
+        <Footer />
+      </div>
       <FloatingWidgets />
     </div>
   );

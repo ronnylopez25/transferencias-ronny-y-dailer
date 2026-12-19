@@ -7,7 +7,6 @@ import React, {
   useState,
 } from 'react';
 import { translations } from '../i18n/translations';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import {
   DEFAULT_MONTHLY_LOGOS,
   DEFAULT_RECEIPTS,
@@ -113,35 +112,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     void refreshPublicData();
-    void refreshMarketRates();
+
+    // Diferir levemente la actualización de APIs externas para no competir con la primera pintura móvil
+    const initialMarketTimer = window.setTimeout(() => {
+      void refreshMarketRates();
+    }, 180);
 
     // Refrescar indicadores del mercado cada 3 minutos
     const interval = window.setInterval(() => {
       void refreshMarketRates();
     }, 180_000);
 
-    // Suscripción en vivo a cambios de tasas en Supabase (si está configurado)
-    let cleanupRealtime: (() => void) | undefined;
-    if (isSupabaseConfigured && supabase) {
-      const sb = supabase;
-      const channel = sb
-        .channel('public-settings-sync')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'site_settings' },
-          () => {
-            void refreshPublicData();
-          }
-        )
-        .subscribe();
-      cleanupRealtime = () => {
-        void sb.removeChannel(channel);
-      };
-    }
-
     return () => {
+      window.clearTimeout(initialMarketTimer);
       window.clearInterval(interval);
-      cleanupRealtime?.();
     };
   }, [refreshMarketRates, refreshPublicData]);
 

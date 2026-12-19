@@ -53,7 +53,7 @@ function saveCachedRates(rates: MarketRates): void {
   }
 }
 
-async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 6500): Promise<T> {
+async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 4500): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -109,8 +109,16 @@ export function getInitialMarketRates(): MarketRates {
   return readCachedRates();
 }
 
-export async function fetchLiveMarketRates(): Promise<MarketRates> {
+export async function fetchLiveMarketRates(force = false): Promise<MarketRates> {
   const previous = readCachedRates();
+
+  // Si hay caché fresco (< 2 minutos) y no es recarga manual, evitar 6 peticiones en datos móviles
+  if (!force && !previous.isFallback && previous.updatedAt) {
+    const ageMs = Date.now() - new Date(previous.updatedAt).getTime();
+    if (Number.isFinite(ageMs) && ageMs >= 0 && ageMs < 120_000) {
+      return previous;
+    }
+  }
 
   const [
     veDolaresRes,
@@ -118,7 +126,6 @@ export async function fetchLiveMarketRates(): Promise<MarketRates> {
     criptoYaP2pRes,
     awesomeUsdBrlRes,
     binanceVisionRes,
-    binanceMainRes,
     openErRes,
   ] = await Promise.allSettled([
     fetchJsonWithTimeout<DolarApiItem[]>('https://ve.dolarapi.com/v1/dolares'),
@@ -126,7 +133,6 @@ export async function fetchLiveMarketRates(): Promise<MarketRates> {
     fetchJsonWithTimeout<CriptoYaP2P>('https://criptoya.com/api/binancep2p/USDT/VES/0.1'),
     fetchJsonWithTimeout<AwesomeUsdBrl>('https://economia.awesomeapi.com.br/json/last/USD-BRL'),
     fetchJsonWithTimeout<BinanceTicker>('https://data-api.binance.vision/api/v3/ticker/price?symbol=USDTBRL'),
-    fetchJsonWithTimeout<BinanceTicker>('https://api.binance.com/api/v3/ticker/price?symbol=USDTBRL'),
     fetchJsonWithTimeout<OpenErResponse>('https://open.er-api.com/v6/latest/USD'),
   ]);
 
@@ -210,9 +216,7 @@ export async function fetchLiveMarketRates(): Promise<MarketRates> {
 
   // 5. USDT / BRL desde Ticker Público de Binance
   const binancePriceStr =
-    (binanceVisionRes.status === 'fulfilled' && binanceVisionRes.value?.price) ||
-    (binanceMainRes.status === 'fulfilled' && binanceMainRes.value?.price) ||
-    '';
+    (binanceVisionRes.status === 'fulfilled' && binanceVisionRes.value?.price) || '';
   const parsedBinance = parseFloat(binancePriceStr);
   if (!Number.isNaN(parsedBinance) && parsedBinance > 0) {
     usdtBrl = parsedBinance;

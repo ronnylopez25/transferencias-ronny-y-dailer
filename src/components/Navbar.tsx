@@ -17,7 +17,7 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#d4af37]/20 bg-[#041f15]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#d4af37]/20 bg-[#041f15]/95 md:bg-[#041f15]/85 md:backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Marca + Logo Mensual Activo */}
         <a

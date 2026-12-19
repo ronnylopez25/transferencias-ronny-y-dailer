@@ -7,7 +7,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'media/logo-corporativo.svg', 'media/logo-diciembre.jpg'],
+      includeAssets: [
+        'favicon.svg',
+        'media/logo-corporativo.svg',
+        'media/logo-diciembre.jpg',
+        'media/bandera-venezuela-poster.webp',
+        'media/bandera-brasil-poster.webp',
+      ],
       manifest: {
         name: 'Transferencias Ronny y Dailer — Brasil ⇄ Venezuela',
         short_name: 'Ronny y Dailer',
@@ -50,7 +56,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          motion: ['framer-motion'],
           supabase: ['@supabase/supabase-js'],
         },
       },

@@ -80,7 +80,7 @@ export const LiveTickerBar: React.FC = () => {
       )}
 
       {/* Cinta superior financiera en vivo */}
-      <div className="border-b border-[#d4af37]/25 bg-[#031710]/95 backdrop-blur-md">
+      <div className="border-b border-[#d4af37]/25 bg-[#031710] md:bg-[#031710]/95 md:backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-6">
           <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />

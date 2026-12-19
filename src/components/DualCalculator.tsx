@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowUpDown,
@@ -23,19 +23,24 @@ export const DualCalculator: React.FC = () => {
   const [vesInput, setVesInput] = useState<string>(() => (100 * activeRate).toFixed(2));
   const [lastEdited, setLastEdited] = useState<'BRL' | 'VES'>('BRL');
   const [advisor, setAdvisor] = useState<AdvisorId>('dailer');
+  const prevRateRef = useRef<number>(activeRate);
 
   // Al cambiar la ruta, sugerir automáticamente Dailer (BR->VE) o Ronny (VE->BR)
   const handleSelectRoute = (nextRoute: TransferRoute) => {
     setRoute(nextRoute);
     setAdvisor(nextRoute === 'BR_VE' ? 'dailer' : 'ronny');
     const nextRate = nextRoute === 'BR_VE' ? effectiveRates.brVe : effectiveRates.veBr;
+    prevRateRef.current = nextRate;
     const currentBrl = parseFloat(brlInput) || 0;
     setVesInput(currentBrl > 0 ? (currentBrl * nextRate).toFixed(2) : '');
     setLastEdited('BRL');
   };
 
-  // Recalcular cuando cambie la tasa en vivo desde Supabase / Admin
+  // Recalcular SOLO cuando realmente cambie la tasa desde Supabase / Admin (cero re-renders extra al escribir)
   useEffect(() => {
+    if (prevRateRef.current === activeRate) return;
+    prevRateRef.current = activeRate;
+
     if (lastEdited === 'BRL') {
       const brl = parseFloat(brlInput);
       if (!Number.isNaN(brl) && brl >= 0) {

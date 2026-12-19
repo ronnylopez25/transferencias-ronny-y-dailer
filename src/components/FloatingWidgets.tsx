@@ -95,7 +95,7 @@ export const FloatingWidgets: React.FC = () => {
       {/* ESQUINA INFERIOR IZQUIERDA: Reproductor de Música Opcional */}
       <div className="fixed bottom-4 left-4 z-40">
         {musicOpen && (
-          <div className="mb-3 w-72 rounded-3xl border border-[#f7d774]/45 bg-[#041f15]/95 p-4 shadow-2xl backdrop-blur-xl">
+          <div className="mb-3 w-72 rounded-3xl border border-[#f7d774]/45 bg-[#041f15] p-4 shadow-2xl md:bg-[#041f15]/95 md:backdrop-blur-xl">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h4 className="text-sm font-extrabold text-white">
@@ -192,10 +192,10 @@ export const FloatingWidgets: React.FC = () => {
           type="button"
           onClick={() => setMusicOpen((v) => !v)}
           aria-label={t.music.buttonLabel}
-          className={`group flex items-center gap-2.5 rounded-full border px-4 py-3 text-xs font-extrabold shadow-xl backdrop-blur-md transition ${
+          className={`group flex items-center gap-2.5 rounded-full border px-4 py-3 text-xs font-extrabold shadow-xl transition ${
             isPlaying
-              ? 'border-[#f7d774] bg-[#073524]/95 text-[#f7d774] shadow-gold-glow'
-              : 'border-[#d4af37]/40 bg-[#041f15]/90 text-emerald-100 hover:border-[#f7d774] hover:text-[#f7d774]'
+              ? 'border-[#f7d774] bg-[#073524] text-[#f7d774] shadow-gold-glow'
+              : 'border-[#d4af37]/40 bg-[#041f15] text-emerald-100 hover:border-[#f7d774] hover:text-[#f7d774]'
           }`}
         >
           {isPlaying ? (
@@ -222,7 +222,7 @@ export const FloatingWidgets: React.FC = () => {
       {/* ESQUINA INFERIOR DERECHA: Botón Flotante de WhatsApp Directo */}
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end">
         {waOpen && (
-          <div className="mb-3 w-68 rounded-3xl border border-emerald-400/40 bg-[#041f15]/95 p-4 shadow-2xl backdrop-blur-xl">
+          <div className="mb-3 w-68 rounded-3xl border border-emerald-400/40 bg-[#041f15] p-4 shadow-2xl md:bg-[#041f15]/95 md:backdrop-blur-xl">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-xs font-extrabold text-white">
                 WhatsApp Oficial
